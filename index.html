@@ -1060,8 +1060,10 @@
 
         activeHls.on(Hls.Events.ERROR, (event, data) => {
           if (!data.fatal) return;
+          const code = data.response && data.response.code ? `HTTP ${data.response.code}` : "Tanpa kode HTTP";
+          const detail = data.details || data.type || "unknown";
           nextOrFail(
-            "Server sedang offline, menolak IP proxy/port non-standar, atau dibatasi hak siar. Pilih Buka Cadangan untuk menonton."
+            `Gagal (${item.label} · ${code} · ${detail}). Server menolak akses atau sedang offline. Pilih Buka Cadangan untuk menonton.`
           );
         });
       } else if (hlsVideo.canPlayType("application/vnd.apple.mpegurl")) {

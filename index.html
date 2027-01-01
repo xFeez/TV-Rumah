@@ -123,7 +123,7 @@
       border: 4px solid rgba(255, 255, 255, 0.05);
       border-radius: var(--radius);
       color: var(--text);
-      padding: 1vh 0.8vw;
+      padding: clamp(32px, 4.2vh, 42px) 0.7vw 1vh;
       cursor: pointer;
       outline: none;
       overflow: hidden;
@@ -152,18 +152,19 @@
 
     .card-num {
       position: absolute;
-      top: 8px;
-      left: 10px;
-      min-width: 28px;
-      height: 24px;
-      padding: 0 7px;
+      top: 7px;
+      left: 8px;
+      z-index: 2;
+      min-width: 24px;
+      height: 21px;
+      padding: 0 6px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.12);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.14);
       color: #f8fafc;
-      font-size: clamp(11px, 0.9vw, 15px);
+      font-size: 11px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
@@ -186,22 +187,28 @@
     /* Area Logo TV */
     .logo-wrap {
       width: 100%;
-      height: clamp(36px, 4.8vh, 64px);
+      height: clamp(44px, 5.8vh, 72px);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-top: 1.2vh;
-      margin-bottom: 0.7vh;
+      margin-bottom: 0.65vh;
     }
 
-    .logo-img {
-      max-width: 78%;
+    .logo-img, .logo-svg {
+      max-width: 84%;
       max-height: 100%;
+      width: auto;
+      height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
-      background: rgba(255, 255, 255, 0.94);
-      padding: 6px 12px;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
+      background: #ffffff;
+      padding: 5px 10px;
       border-radius: 12px;
+    }
+
+    .logo-svg {
+      width: 84%;
+      padding: 0;
     }
 
     .logo-fallback {
@@ -500,7 +507,7 @@
         name: "TVRI Nasional",
         short: "TVRI",
         accent: "#0284c7",
-        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/TVRILogo2019.svg/1200px-TVRILogo2019.svg.png",
+        logo: "",
         streams: [
           "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8",
           "https://digital.tsender57.workers.dev/7a02027004/play/a03t/index.m3u8"
@@ -512,7 +519,7 @@
         name: "TVRI World",
         short: "WORLD",
         accent: "#0369a1",
-        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/TVRILogo2019.svg/1200px-TVRILogo2019.svg.png",
+        logo: "",
         streams: [
           "https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8"
         ],
@@ -523,7 +530,7 @@
         name: "TVRI Riau",
         short: "TVRI RIAU",
         accent: "#0ea5e9",
-        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/TVRILogo2019.svg/1200px-TVRILogo2019.svg.png",
+        logo: "",
         streams: [
           "https://ott-balancer.tvri.go.id/live/eds/Riau/hls/Riau.m3u8"
         ],
@@ -835,6 +842,35 @@
       try { localStorage.setItem(LAST_KEY, id); } catch (e) {}
     }
 
+
+    // Logo vektor inline (100% instan, tajam di TV 4K, anti-error hotlink)
+    function getSvgLogo(id, fallbackText, accent) {
+      const svgs = {
+        "tvri-nasional": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#ffffff"/><circle cx="42" cy="38" r="24" fill="#133a7c"/><text x="42" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="16" fill="#ffffff">TV</text><text x="112" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="28" fill="#133a7c" letter-spacing="1">RI</text><text x="112" y="57" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="11" fill="#0284c7" letter-spacing="1.5">NASIONAL</text></svg>`,
+        "tvri-world": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#ffffff"/><circle cx="42" cy="38" r="24" fill="#0e4a8a"/><text x="42" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="16" fill="#ffffff">TV</text><text x="116" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="28" fill="#0e4a8a" letter-spacing="1">RI</text><text x="116" y="57" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="11" fill="#0369a1" letter-spacing="1.5">WORLD</text></svg>`,
+        "tvri-riau": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#ffffff"/><circle cx="42" cy="38" r="24" fill="#0f5132"/><text x="42" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="16" fill="#ffffff">TV</text><text x="116" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="28" fill="#133a7c" letter-spacing="1">RI</text><text x="116" y="57" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="11" fill="#15803d" letter-spacing="1.8">RIAU</text></svg>`,
+        "kompas-tv": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#1b4397"/><rect x="14" y="16" width="152" height="44" rx="8" fill="#2563eb"/><text x="90" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="24" fill="#ffffff" letter-spacing="1.5">KOMPAS</text><text x="90" y="65" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="12" fill="#fde047" letter-spacing="4">TV</text></svg>`,
+        "metro-tv": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#0f2d6b"/><path d="M22 24 L44 16 L38 30 Z" fill="#f59e0b"/><text x="96" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="26" fill="#ffffff" letter-spacing="1">METRO</text><rect x="66" y="49" width="60" height="14" rx="4" fill="#f59e0b"/><text x="96" y="60" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="10" fill="#0f2d6b" letter-spacing="2">TV</text></svg>`,
+        "cnn-id": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#cc0000"/><text x="90" y="46" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="40" fill="#ffffff" letter-spacing="-1">CNN</text><text x="90" y="65" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="11" fill="#ffffff" letter-spacing="2.2">INDONESIA</text></svg>`,
+        "tvone": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#ffffff"/><rect x="10" y="10" width="160" height="56" rx="10" fill="#d90429"/><text x="64" y="51" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="34" fill="#ffffff">tv</text><text x="118" y="51" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="30" fill="#fde047">One</text></svg>`,
+        "trans7": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#ffffff"/><text x="76" y="48" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="28" fill="#0f294a" letter-spacing="1">TRANS</text><rect x="128" y="14" width="38" height="48" rx="8" fill="#0d9488"/><text x="147" y="51" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="36" fill="#ffffff">7</text></svg>`,
+        "rcti": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#ffffff"/><path d="M18 16 H162 V23 H18 Z" fill="#dc2626"/><text x="90" y="55" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="40" fill="#1e3a8a" letter-spacing="2">RCTI</text><path d="M18 61 H162 V66 H18 Z" fill="#16a34a"/></svg>`,
+        "mnctv": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#ffffff"/><rect x="10" y="12" width="100" height="52" rx="10" fill="#1d4ed8"/><text x="60" y="48" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="28" fill="#ffffff">MNC</text><rect x="114" y="12" width="56" height="52" rx="10" fill="#dc2626"/><text x="142" y="48" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="28" fill="#ffffff">TV</text></svg>`,
+        "gtv": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#0284c7"/><circle cx="48" cy="38" r="21" fill="#facc15"/><text x="48" y="46" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="26" fill="#0369a1">G</text><text x="112" y="49" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="36" fill="#ffffff" letter-spacing="2">TV</text></svg>`,
+        "sctv": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#ffffff"/><circle cx="90" cy="18" r="10" fill="#f59e0b"/><path d="M52 25 H128" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/><text x="90" y="61" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="36" fill="#1e3a8a" letter-spacing="3">SCTV</text></svg>`,
+        "indosiar": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#ffffff"/><path d="M22 24 Q90 4 158 24" stroke="#ef4444" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M36 28 Q90 12 144 28" stroke="#16a34a" stroke-width="5" fill="none" stroke-linecap="round"/><text x="90" y="60" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="24" fill="#1d4ed8" letter-spacing="1.2">INDOSIAR</text></svg>`,
+        "rodja-tv": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#14532d"/><circle cx="38" cy="38" r="20" fill="#22c55e"/><text x="38" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="20" fill="#052e16">R</text><text x="112" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="28" fill="#ffffff">Rodja</text><text x="112" y="60" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="11" fill="#86efac" letter-spacing="3">TV</text></svg>`,
+        "rtv": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#0284c7"/><circle cx="42" cy="38" r="19" fill="#facc15"/><text x="108" y="49" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="38" fill="#ffffff" letter-spacing="2">RTV</text></svg>`,
+        "mdtv": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#0f172a"/><rect x="14" y="14" width="152" height="48" rx="10" fill="#0f766e"/><text x="90" y="48" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="32" fill="#ffffff" letter-spacing="2">MDTV</text></svg>`,
+        "moji": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#0369a1"/><circle cx="144" cy="24" r="9" fill="#f43f5e"/><text x="86" y="51" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="40" fill="#ffffff" letter-spacing="1">moji</text></svg>`,
+        "btv": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#1e3a8a"/><rect x="18" y="14" width="52" height="48" rx="12" fill="#38bdf8"/><text x="44" y="49" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="34" fill="#0f172a">B</text><text x="116" y="50" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="36" fill="#ffffff" letter-spacing="2">TV</text></svg>`,
+        "tvmu": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#047857"/><circle cx="142" cy="23" r="10" fill="#facc15"/><text x="84" y="50" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="34" fill="#ffffff">tvMu</text></svg>`,
+        "makkah-tv": `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="#064e3b"/><rect x="20" y="20" width="32" height="36" rx="4" fill="#111827" stroke="#f59e0b" stroke-width="2"/><line x1="20" y1="30" x2="52" y2="30" stroke="#f59e0b" stroke-width="3"/><text x="112" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="22" fill="#ffffff">MAKKAH</text><text x="112" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="11" fill="#fcd34d" letter-spacing="3">LIVE TV</text></svg>`
+      };
+      if (svgs[id]) return svgs[id];
+      return `<svg viewBox="0 0 180 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="76" rx="12" fill="${accent}"/><text x="90" y="46" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="24" fill="#ffffff">${fallbackText}</text></svg>`;
+    }
+
     function renderGrid() {
       grid.innerHTML = "";
       cards.length = 0;
@@ -851,9 +887,9 @@
         btn.style.setProperty("--accent", ch.accent);
 
         const logoHtml = ch.logo
-          ? `<img class="logo-img" src="${ch.logo}" alt="${ch.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-             <div class="logo-fallback" style="display:none;">${ch.short}</div>`
-          : `<div class="logo-fallback">${ch.short}</div>`;
+          ? `<img class="logo-img" src="${ch.logo}" alt="${ch.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+             <div class="logo-svg" style="display:none;">${getSvgLogo(ch.id, ch.short, ch.accent)}</div>`
+          : `<div class="logo-svg">${getSvgLogo(ch.id, ch.short, ch.accent)}</div>`;
 
         btn.innerHTML = `
           <span class="card-num">${idx + 1}</span>

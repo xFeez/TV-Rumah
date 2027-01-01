@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TV Nasional &amp; Riau - Layar Utama</title>
+  <title>TV Rumah - 27 Channel Nasional &amp; Riau</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #162032;
-      --surface-hover: #1f2e47;
-      --surface-soft: #10192b;
+      --bg: #070d1a;
+      --surface: #111c30;
+      --surface-focus: #1b2c49;
       --text: #f8fafc;
       --muted: #94a3b8;
       --focus: #f59e0b;
-      --last: #22c55e;
-      --radius: 18px;
+      --live: #22c55e;
+      --radius: 16px;
     }
 
     * {
@@ -26,7 +25,7 @@
     html, body {
       height: 100%;
       width: 100%;
-      background: radial-gradient(circle at top right, #162238 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top right, #162440 0%, var(--bg) 55%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       overflow: hidden;
@@ -38,275 +37,254 @@
       width: 100vw;
       display: flex;
       flex-direction: column;
-      padding: 2.2vh 2.8vw;
-      gap: 1.8vh;
+      padding: 2vh 2.4vw 1.6vh;
+      gap: 1.5vh;
     }
 
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 2vw;
       flex-shrink: 0;
+      padding: 0 0.2vw;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.8vw;
+      gap: 12px;
     }
 
-    .brand-dot {
-      width: 13px;
-      height: 13px;
+    .live-dot {
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
-      background: var(--last);
-      box-shadow: 0 0 14px rgba(34, 197, 94, 0.8);
+      background: var(--live);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
     }
 
     h1 {
-      font-size: clamp(20px, 2.05vw, 32px);
-      font-weight: 700;
+      font-size: clamp(19px, 2vw, 32px);
+      font-weight: 800;
       letter-spacing: -0.02em;
-      white-space: nowrap;
     }
 
-    .filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: nowrap;
-    }
-
-    .filter-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 3px solid rgba(148, 163, 184, 0.25);
-      background: var(--surface-soft);
+    .header-meta {
+      font-size: clamp(11px, 0.95vw, 15px);
       color: var(--muted);
-      font-size: clamp(11px, 0.92vw, 15px);
-      font-weight: 700;
-      cursor: pointer;
-      outline: none;
-      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
-    }
-
-    .filter-btn.is-active {
-      background: rgba(56, 189, 248, 0.2);
-      color: #e0f2fe;
-      border-color: rgba(56, 189, 248, 0.65);
-    }
-
-    .filter-btn:focus,
-    .filter-btn.is-focused {
-      border-color: var(--focus);
-      color: #ffffff;
-      transform: scale(1.06);
+      margin-left: 6px;
     }
 
     .clock-box {
       text-align: right;
-      white-space: nowrap;
     }
 
     .clock-time {
-      font-size: clamp(20px, 2.1vw, 32px);
-      font-weight: 700;
+      font-size: clamp(19px, 2vw, 32px);
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
       line-height: 1.05;
     }
 
     .clock-date {
-      font-size: clamp(11px, 0.95vw, 15px);
+      font-size: clamp(11px, 0.9vw, 14px);
       color: var(--muted);
       margin-top: 2px;
     }
 
+    /* Grid 6 kolom x 5 baris untuk menampung 27 channel rapi tanpa scroll di layar TV */
     .grid {
       flex: 1;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-auto-rows: 1fr;
-      gap: 1.6vh 1.3vw;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: 1.1vh 0.85vw;
       min-height: 0;
     }
 
-    .channel-slot {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65vh;
-      min-height: 0;
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: auto;
+        overflow-y: auto;
+        padding-bottom: 12px;
+      }
+      body { overflow: auto; }
+      .app { height: auto; min-height: 100vh; }
     }
 
-    .card-main {
+    .card {
       position: relative;
-      flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       background: var(--surface);
-      border: 4px solid transparent;
+      border: 4px solid rgba(255, 255, 255, 0.05);
       border-radius: var(--radius);
       color: var(--text);
-      padding: 1vh 1vw;
+      padding: 1vh 0.8vw;
       cursor: pointer;
       outline: none;
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
       overflow: hidden;
-      min-height: 0;
+      transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
     }
 
-    .card-main::before {
+    .card::before {
       content: "";
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 6px;
+      height: 5px;
       background: var(--accent, #38bdf8);
     }
 
-    .card-main.is-last::after {
-      content: "TERAKHIR";
-      position: absolute;
-      bottom: 8px;
-      right: 10px;
-      font-size: clamp(9px, 0.7vw, 11px);
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.2);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.5);
-    }
-
-    .card-main:hover,
-    .card-main:focus,
-    .card-main.is-focused {
-      background: var(--surface-hover);
+    .card:hover,
+    .card:focus,
+    .card.is-focused {
+      background: var(--surface-focus);
       border-color: var(--focus);
-      transform: scale(1.03);
-      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25), 0 14px 30px rgba(0, 0, 0, 0.5);
-      z-index: 2;
+      transform: scale(1.045);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28), 0 14px 28px rgba(0, 0, 0, 0.6);
+      z-index: 3;
     }
 
-    .card-index {
+    .card-num {
       position: absolute;
-      top: 10px;
-      right: 13px;
-      font-size: clamp(10px, 0.85vw, 14px);
-      font-weight: 700;
-      color: rgba(248, 250, 252, 0.42);
-    }
-
-    .card-type {
-      position: absolute;
-      top: 10px;
-      left: 12px;
-      font-size: clamp(9px, 0.72vw, 12px);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      color: rgba(248, 250, 252, 0.82);
-    }
-
-    .card-type.is-iptv {
-      background: rgba(245, 158, 11, 0.22);
-      color: #fde68a;
-    }
-
-    .card-badge {
+      top: 8px;
+      left: 10px;
+      min-width: 28px;
+      height: 24px;
+      padding: 0 7px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: clamp(44px, 3.7vw, 66px);
-      height: clamp(44px, 3.7vw, 66px);
-      border-radius: 14px;
-      background: var(--accent, #38bdf8);
-      color: #ffffff;
-      font-size: clamp(14px, 1.3vw, 22px);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      font-size: clamp(11px, 0.9vw, 15px);
       font-weight: 800;
-      letter-spacing: 0.03em;
-      margin-bottom: 0.7vh;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      font-variant-numeric: tabular-nums;
     }
 
-    .card-title {
-      font-size: clamp(15px, 1.45vw, 24px);
+    .card.is-last::after {
+      content: "TERAKHIR";
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.22);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.55);
+    }
+
+    /* Area Logo TV */
+    .logo-wrap {
+      width: 100%;
+      height: clamp(36px, 4.8vh, 64px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1.2vh;
+      margin-bottom: 0.7vh;
+    }
+
+    .logo-img {
+      max-width: 78%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
+      background: rgba(255, 255, 255, 0.94);
+      padding: 6px 12px;
+      border-radius: 12px;
+    }
+
+    .logo-fallback {
+      min-width: clamp(66px, 6vw, 108px);
+      height: clamp(42px, 5.4vh, 66px);
+      padding: 0 12px;
+      border-radius: 13px;
+      background: var(--accent, #38bdf8);
+      color: #ffffff;
+      font-size: clamp(14px, 1.35vw, 22px);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+      text-transform: uppercase;
+    }
+
+    .card-name {
+      font-size: clamp(11px, 1.02vw, 17px);
       font-weight: 700;
       text-align: center;
       line-height: 1.15;
-    }
-
-    .card-sub {
-      font-size: clamp(10px, 0.85vw, 13px);
-      color: var(--muted);
-      margin-top: 0.25vh;
-      text-align: center;
-    }
-
-    .btn-backup {
-      height: clamp(30px, 3.5vh, 42px);
-      border-radius: 10px;
-      background: var(--surface-soft);
-      border: 3px solid rgba(148, 163, 184, 0.22);
-      color: #cbd5e1;
-      font-size: clamp(10px, 0.88vw, 14px);
-      font-weight: 600;
-      cursor: pointer;
-      outline: none;
-      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
-    }
-
-    .btn-backup:hover,
-    .btn-backup:focus,
-    .btn-backup.is-focused {
-      background: #27354f;
-      border-color: var(--focus);
-      color: #ffffff;
-      transform: scale(1.02);
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background: rgba(22, 32, 50, 0.65);
-      border-radius: var(--radius);
-      border: 2px dashed rgba(148, 163, 184, 0.3);
-      color: var(--muted);
-      font-size: clamp(15px, 1.3vw, 22px);
-      text-align: center;
-      padding: 4vw;
-      gap: 1vh;
     }
 
     footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: clamp(11px, 0.9vw, 14px);
+      font-size: clamp(11px, 0.88vw, 14px);
       color: var(--muted);
-      padding: 0 0.4vw;
+      padding: 0 0.2vw;
       flex-shrink: 0;
     }
 
-    .hint-key {
+    .key {
       display: inline-block;
       padding: 2px 7px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.11);
       color: var(--text);
-      font-weight: 600;
+      font-weight: 700;
       margin: 0 2px;
     }
 
-    /* Overlay pemutar HLS (.m3u8) fullscreen */
+    /* OSD Input Nomor Channel (1-17) - muncul di beranda maupun saat nonton */
+    .osd-num {
+      position: fixed;
+      top: 4vh;
+      right: 3.5vw;
+      min-width: 120px;
+      padding: 14px 24px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 4px solid var(--focus);
+      color: #ffffff;
+      text-align: center;
+      z-index: 300;
+      display: none;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .osd-num.is-visible {
+      display: block;
+    }
+
+    .osd-num-value {
+      font-size: clamp(34px, 3.6vw, 56px);
+      font-weight: 900;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: #fde68a;
+    }
+
+    .osd-num-name {
+      font-size: clamp(12px, 1vw, 16px);
+      color: #cbd5e1;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* Overlay Pemutar Video IPTV Fullscreen */
     .player-overlay {
       position: fixed;
       inset: 0;
@@ -348,35 +326,42 @@
       pointer-events: none;
     }
 
-    .player-channel-name {
-      font-size: clamp(20px, 2vw, 32px);
-      font-weight: 700;
-    }
-
-    .player-actions {
+    .player-title-wrap {
       display: flex;
-      gap: 10px;
+      align-items: center;
+      gap: 14px;
     }
 
-    .player-btn {
-      padding: 10px 16px;
+    .player-ch-num {
+      padding: 4px 12px;
       border-radius: 10px;
-      border: 3px solid transparent;
-      background: rgba(30, 41, 59, 0.92);
-      color: #f8fafc;
-      font-size: clamp(13px, 1.05vw, 17px);
-      font-weight: 600;
-      cursor: pointer;
-      outline: none;
+      background: var(--focus);
+      color: #0b1120;
+      font-size: clamp(18px, 1.7vw, 28px);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
     }
 
-    .player-btn:hover,
-    .player-btn:focus,
-    .player-btn.is-focused {
-      border-color: var(--focus);
-      background: #334155;
+    .player-ch-name {
+      font-size: clamp(20px, 2vw, 32px);
+      font-weight: 800;
     }
 
+    .player-ch-src {
+      font-size: clamp(12px, 0.95vw, 15px);
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .player-hint {
+      font-size: clamp(12px, 0.95vw, 15px);
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.72);
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+
+    /* Overlay status & Cadangan (HANYA muncul saat tidak ada sinyal / error) */
     .player-status {
       position: absolute;
       inset: 0;
@@ -386,8 +371,8 @@
       align-items: center;
       text-align: center;
       padding: 4vw;
-      background: rgba(11, 17, 32, 0.93);
-      z-index: 103;
+      background: rgba(7, 13, 26, 0.94);
+      z-index: 105;
       gap: 2vh;
     }
 
@@ -396,22 +381,47 @@
     }
 
     .player-status h2 {
-      font-size: clamp(22px, 2.2vw, 34px);
+      font-size: clamp(22px, 2.3vw, 36px);
+      font-weight: 800;
     }
 
     .player-status p {
-      font-size: clamp(14px, 1.15vw, 19px);
+      font-size: clamp(14px, 1.2vw, 20px);
       color: var(--muted);
-      max-width: 700px;
+      max-width: 720px;
       line-height: 1.5;
     }
 
-    .status-buttons {
+    .status-actions {
       display: flex;
       gap: 14px;
       margin-top: 1vh;
       flex-wrap: wrap;
       justify-content: center;
+    }
+
+    .action-btn {
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 4px solid transparent;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: clamp(14px, 1.15vw, 19px);
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.12s ease, background 0.12s ease, transform 0.12s ease;
+    }
+
+    .action-btn.is-primary {
+      background: #0284c7;
+    }
+
+    .action-btn:hover,
+    .action-btn:focus,
+    .action-btn.is-focused {
+      border-color: var(--focus);
+      transform: scale(1.05);
     }
   </style>
 </head>
@@ -419,20 +429,13 @@
   <div class="app">
     <header>
       <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="live-dot" aria-hidden="true"></span>
         <h1>TV Nasional &amp; Riau</h1>
+        <span class="header-meta">27 Channel</span>
       </div>
-
-      <nav class="filters" id="filterBar" aria-label="Filter kategori">
-        <button class="filter-btn is-active" type="button" data-filter="all">Semua</button>
-        <button class="filter-btn" type="button" data-filter="berita">Berita</button>
-        <button class="filter-btn" type="button" data-filter="hiburan">Hiburan</button>
-        <button class="filter-btn" type="button" data-filter="iptv">IPTV (.m3u8)</button>
-      </nav>
-
       <div class="clock-box">
         <div class="clock-time" id="clockTime">--:--</div>
-        <div class="clock-date" id="clockDate">Memuat tanggal...</div>
+        <div class="clock-date" id="clockDate">Memuat...</div>
       </div>
     </header>
 
@@ -440,36 +443,44 @@
 
     <footer>
       <div>
-        Navigasi:
-        <span class="hint-key">▲ ▼ ◀ ▶</span> Pilih
-        <span class="hint-key">OK</span> Buka
-        <span class="hint-key">1–9</span> Pintasan
-        <span class="hint-key">CH+/−</span> Ganti IPTV
+        <span class="key">▲ ▼ ◀ ▶</span> Pilih
+        <span class="key">OK</span> Tonton
+        <span class="key">0–9</span> Ketik nomor (1–27)
+        <span class="key">CH+/−</span> Ganti channel
       </div>
-      <div>Tekan <strong>Back</strong> di remote untuk menutup video / kembali</div>
+      <div>Tekan <strong>Back</strong> untuk kembali ke daftar channel</div>
     </footer>
   </div>
 
-  <!-- Pemutar Video HLS (.m3u8) Langsung di Halaman -->
+  <!-- Kotak OSD Nomor Channel -->
+  <div class="osd-num" id="osdNum" aria-live="polite">
+    <div class="osd-num-value" id="osdNumValue">--</div>
+    <div class="osd-num-name" id="osdNumName"></div>
+  </div>
+
+  <!-- Pemutar IPTV Fullscreen -->
   <div class="player-overlay" id="playerOverlay" aria-hidden="true">
     <div class="player-topbar" id="playerTopbar">
-      <div class="player-channel-name" id="playerChannelName">Memutar...</div>
-      <div class="player-actions" id="playerTopActions">
-        <button class="player-btn" id="btnPlayerRetry" type="button">Coba Ulang</button>
-        <button class="player-btn" id="btnPlayerBackup" type="button">Buka Cadangan</button>
-        <button class="player-btn" id="btnPlayerClose" type="button">Kembali</button>
+      <div class="player-title-wrap">
+        <span class="player-ch-num" id="playerChNum">1</span>
+        <div>
+          <div class="player-ch-name" id="playerChName">Memuat...</div>
+          <div class="player-ch-src" id="playerChSrc">IPTV</div>
+        </div>
       </div>
+      <div class="player-hint">Ketik nomor <strong>1–27</strong> · <strong>CH+/−</strong> ganti · <strong>Back</strong> keluar</div>
     </div>
 
     <video id="hlsVideo" playsinline autoplay controls></video>
 
+    <!-- Muncul HANYA saat sinyal IPTV tidak tersedia / error -->
     <div class="player-status" id="playerStatus">
       <h2 id="statusTitle">Memuat siaran...</h2>
       <p id="statusDesc">Mohon tunggu sebentar.</p>
-      <div class="status-buttons" id="statusButtons" style="display:none;">
-        <button class="player-btn" id="btnErrorRetry" type="button">Coba Ulang</button>
-        <button class="player-btn" id="btnErrorBackup" type="button">Coba Link Cadangan</button>
-        <button class="player-btn" id="btnErrorClose" type="button">Kembali ke Menu</button>
+      <div class="status-actions" id="statusActions" style="display:none;">
+        <button class="action-btn is-primary" id="btnRetry" type="button">Coba Ulang</button>
+        <button class="action-btn" id="btnBackup" type="button">Buka Cadangan</button>
+        <button class="action-btn" id="btnBack" type="button">Kembali</button>
       </div>
     </div>
   </div>
@@ -478,359 +489,395 @@
 
   <script>
     // =========================================================================
-    // DAFTAR CHANNEL (Edit langsung di GitHub untuk perawatan jarak jauh)
-    // - group     : "berita" atau "hiburan" (dipakai tombol filter di atas)
-    // - url       : link utama (bisa .m3u8 untuk diputar langsung di sini)
-    // - backupUrl : link cadangan untuk tombol "Cadangan"
+    // DAFTAR 17 CHANNEL (IPTV sebagai akses utama di seluruh channel)
+    // - streams   : urutan server IPTV (.m3u8) yang dicoba otomatis berurutan
+    // - backupUrl : link cadangan web resmi (HANYA muncul jika semua IPTV gagal)
+    // - logo      : URL logo TV (otomatis jatuh ke badge warna jika gagal muat)
     // =========================================================================
     const CHANNELS = [
       {
         id: "tvri-nasional",
         name: "TVRI Nasional",
         short: "TVRI",
-        category: "Publik & Berita",
-        group: "berita",
         accent: "#0284c7",
-        url: "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/TVRILogo2019.svg/1200px-TVRILogo2019.svg.png",
+        streams: [
+          "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8",
+          "https://digital.tsender57.workers.dev/7a02027004/play/a03t/index.m3u8"
+        ],
+        backupUrl: "https://tvri.go.id/saluran/tvri-nasional"
+      },
+      {
+        id: "tvri-world",
+        name: "TVRI World",
+        short: "WORLD",
+        accent: "#0369a1",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/TVRILogo2019.svg/1200px-TVRILogo2019.svg.png",
+        streams: [
+          "https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8"
+        ],
         backupUrl: "https://tvri.go.id/saluran/tvri-nasional"
       },
       {
         id: "tvri-riau",
         name: "TVRI Riau",
-        short: "RIAU",
-        category: "Lokal Riau & Publik",
-        group: "berita",
-        accent: "#0369a1",
-        url: "https://tvri.go.id/saluran/tvri-riau",
-        backupUrl: "https://www.youtube.com/results?search_query=TVRI+Riau+live"
+        short: "TVRI RIAU",
+        accent: "#0ea5e9",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/TVRILogo2019.svg/1200px-TVRILogo2019.svg.png",
+        streams: [
+          "https://ott-balancer.tvri.go.id/live/eds/Riau/hls/Riau.m3u8"
+        ],
+        backupUrl: "https://tvri.go.id/saluran/tvri-riau"
+      },
+      {
+        id: "riau-tv",
+        name: "Riau TV",
+        short: "RIAU TV",
+        accent: "#14b8a6",
+        logo: "https://i.imgur.com/1g8FtJi.png",
+        streams: [
+          "http://122.248.43.242:1935/RIAUTV/_definst_/myStream/playlist.m3u8"
+        ],
+        backupUrl: "https://www.riautelevisi.com/"
       },
       {
         id: "kompas-tv",
         name: "Kompas TV",
-        short: "KMP",
-        category: "Berita 24 Jam",
-        group: "berita",
+        short: "KOMPAS",
         accent: "#2563eb",
-        url: "https://www.kompas.tv/live",
-        backupUrl: "https://www.youtube.com/watch?v=zAOhgMsYV7Y"
+        logo: "",
+        streams: [
+          "http://210.210.155.35/qwr9ew/s/s09/index1.m3u8"
+        ],
+        backupUrl: "https://www.kompas.tv/live"
       },
       {
         id: "metro-tv",
         name: "Metro TV",
-        short: "MTR",
-        category: "Berita 24 Jam",
-        group: "berita",
+        short: "METRO",
         accent: "#1e40af",
-        url: "https://www.metrotvnews.com/live",
-        backupUrl: "https://www.metrotvnews.com/live-mgn"
+        logo: "",
+        streams: [
+          "http://edge.metrotvnews.com:1935/live-edge/smil:metro.smil/master.m3u8"
+        ],
+        backupUrl: "https://www.metrotvnews.com/live"
       },
       {
         id: "cnn-id",
         name: "CNN Indonesia",
         short: "CNN",
-        category: "Berita 24 Jam",
-        group: "berita",
         accent: "#dc2626",
-        url: "https://live.cnnindonesia.com/livecnn/smil:cnntv.smil/chunklist_w1705215623_b384000_sleng.m3u8",
+        logo: "",
+        streams: [
+          "https://live.cnnindonesia.com/livecnn/smil:cnntv.smil/playlist.m3u8"
+        ],
         backupUrl: "https://www.cnnindonesia.com/tv"
+      },
+      {
+        id: "cnbc-id",
+        name: "CNBC Indonesia",
+        short: "CNBC",
+        accent: "#1d4ed8",
+        logo: "https://upload.wikimedia.org/wikipedia/id/3/35/CNBC_Indonesia.png",
+        streams: [
+          "https://live.cnbcindonesia.com/livecnbc/smil:cnbctv.smil/playlist.m3u8"
+        ],
+        backupUrl: "https://www.youtube.com/results?search_query=CNBC+Indonesia+live"
       },
       {
         id: "tvone",
         name: "tvOne",
-        short: "TV1",
-        category: "Berita & Olahraga",
-        group: "berita",
+        short: "tvOne",
         accent: "#e11d48",
-        url: "https://www.tvonenews.com/live",
-        backupUrl: "https://www.youtube.com/results?search_query=tvOne+live"
+        logo: "",
+        streams: [
+          "https://cdn-livetv1.metube.id/hls/tvone_240.m3u8"
+        ],
+        backupUrl: "https://www.tvonenews.com/live"
       },
       {
         id: "trans-tv",
         name: "Trans TV",
-        short: "TTV",
-        category: "Hiburan Nasional",
-        group: "hiburan",
+        short: "TRANS TV",
         accent: "#0891b2",
-        url: "https://video.detik.com/transtv/smil:transtv.smil/playlist.m3u8",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/c/c2/Logo_Trans_TV.png",
+        streams: [
+          "https://video.detik.com/transtv/smil:transtv.smil/playlist.m3u8"
+        ],
         backupUrl: "https://www.transtv.co.id/live"
       },
       {
         id: "trans7",
         name: "Trans7",
-        short: "T7",
-        category: "Hiburan Nasional",
-        group: "hiburan",
+        short: "TRANS7",
         accent: "#0d9488",
-        url: "https://video.detik.com/trans7/smil:trans7.smil/playlist.m3u8",
+        logo: "",
+        streams: [
+          "https://video.detik.com/trans7/smil:trans7.smil/playlist.m3u8"
+        ],
         backupUrl: "https://www.transtv.co.id/live/trans7"
       },
       {
         id: "rcti",
         name: "RCTI",
         short: "RCTI",
-        category: "Sinetron & Hiburan",
-        group: "hiburan",
-        accent: "#1d4ed8",
-        url: "https://live.rctiplus.id/rcti.m3u8",
+        accent: "#1e3a8a",
+        logo: "",
+        streams: [
+          "https://live.rctiplus.id/rcti.m3u8"
+        ],
         backupUrl: "https://www.rctiplus.com/tv/rcti"
+      },
+      {
+        id: "mnctv",
+        name: "MNCTV",
+        short: "MNCTV",
+        accent: "#b91c1c",
+        logo: "",
+        streams: [
+          "https://mncmedia.malingtv.workers.dev/mnctv.m3u8"
+        ],
+        backupUrl: "https://www.youtube.com/results?search_query=MNCTV+live"
+      },
+      {
+        id: "gtv",
+        name: "Global TV (GTV)",
+        short: "GTV",
+        accent: "#0284c7",
+        logo: "",
+        streams: [
+          "https://live.rctiplus.id/rctiplus/gtv_720p.m3u8",
+          "https://mncmedia.malingtv.workers.dev/gtv.m3u8"
+        ],
+        backupUrl: "https://www.youtube.com/results?search_query=GTV+live"
       },
       {
         id: "sctv",
         name: "SCTV",
         short: "SCTV",
-        category: "Sinetron & Hiburan",
-        group: "hiburan",
         accent: "#4f46e5",
-        url: "https://www.vidio.com/live/204-sctv/embed_chat",
-        backupUrl: "https://www.vidio.com/"
+        logo: "",
+        streams: [],
+        backupUrl: "https://www.vidio.com/live/204-sctv/embed_chat"
       },
       {
         id: "indosiar",
         name: "Indosiar",
-        short: "IDS",
-        category: "Hiburan & Olahraga",
-        group: "hiburan",
+        short: "INDOSIAR",
         accent: "#ea580c",
-        url: "https://www.transtv.co.id/live/streaming-tv/indosiar",
-        backupUrl: "https://www.vidio.com/"
+        logo: "",
+        streams: [
+          "https://github.com/OngisMbois/iptv/raw/main/indosiar.m3u8"
+        ],
+        backupUrl: "https://www.transtv.co.id/live/streaming-tv/indosiar"
       },
       {
-        id: "live-lainnya",
-        name: "Live Berita Lain",
-        short: "LIVE",
-        category: "Pencarian YouTube",
-        group: "berita",
-        accent: "#475569",
-        url: "https://www.youtube.com/results?search_query=live+tv+berita+indonesia",
-        backupUrl: "https://www.youtube.com/results?search_query=tv+nasional+indonesia+live"
+        id: "rodja-tv",
+        name: "Rodja TV",
+        short: "RODJA",
+        accent: "#15803d",
+        logo: "",
+        streams: [
+          "https://rodjatv.com/rodjatv/live.m3u8"
+        ],
+        backupUrl: "https://www.youtube.com/results?search_query=Rodja+TV+live"
+      },
+      {
+        id: "inews",
+        name: "iNews",
+        short: "iNEWS",
+        accent: "#dc2626",
+        logo: "https://i.ibb.co.com/d6sfBLj/inews.png",
+        streams: [
+          "https://mncmedia.malingtv.workers.dev/inews.m3u8"
+        ],
+        backupUrl: "https://www.youtube.com/results?search_query=iNews+live"
+      },
+      {
+        id: "antv",
+        name: "ANTV",
+        short: "ANTV",
+        accent: "#b91c1c",
+        logo: "https://i.ibb.co.com/bQvyMnY/antv.png",
+        streams: [
+          "http://id2.indostreamingtv.com/live/antv/index.m3u8"
+        ],
+        backupUrl: "https://www.youtube.com/results?search_query=ANTV+live"
+      },
+      {
+        id: "rtv",
+        name: "RTV",
+        short: "RTV",
+        accent: "#0284c7",
+        logo: "",
+        streams: [
+          "https://rtvstream.rtv.co.id:4555/hls/rtv.m3u8"
+        ],
+        backupUrl: "https://www.youtube.com/results?search_query=RTV+Indonesia+live"
+      },
+      {
+        id: "mdtv",
+        name: "MDTV (NET TV)",
+        short: "MDTV",
+        accent: "#0f766e",
+        logo: "",
+        streams: [
+          "http://id2.indostreamingtv.com/live/nettv/index.m3u8"
+        ],
+        backupUrl: "https://www.youtube.com/results?search_query=MDTV+NET+TV+live"
+      },
+      {
+        id: "moji",
+        name: "Moji",
+        short: "MOJI",
+        accent: "#0369a1",
+        logo: "",
+        streams: [],
+        backupUrl: "https://www.youtube.com/results?search_query=Moji+TV+live"
+      },
+      {
+        id: "btv",
+        name: "BTV (BeritaSatu)",
+        short: "BTV",
+        accent: "#2563eb",
+        logo: "",
+        streams: [
+          "https://b1news.beritasatumedia.com/Beritasatu/B1News_manifest.m3u8"
+        ],
+        backupUrl: "https://www.youtube.com/results?search_query=BTV+BeritaSatu+live"
+      },
+      {
+        id: "tvmu",
+        name: "TVMu",
+        short: "TVMu",
+        accent: "#059669",
+        logo: "",
+        streams: [
+          "https://tvmu.siar.us/tvmu/live/playlist.m3u8"
+        ],
+        backupUrl: "https://www.youtube.com/results?search_query=TVMu+live"
+      },
+      {
+        id: "makkah-tv",
+        name: "Makkah TV",
+        short: "MAKKAH",
+        accent: "#047857",
+        logo: "",
+        streams: [
+          "http://210.210.155.35/qwr9ew/s/s28/01.m3u8"
+        ],
+        backupUrl: "https://www.youtube.com/results?search_query=Makkah+TV+live"
+      },
+      {
+        id: "surau-tv",
+        name: "Surau TV",
+        short: "SURAU",
+        accent: "#16a34a",
+        logo: "https://i.imgur.com/CKoxcWL.png",
+        streams: [
+          "https://surau-tv-rtmp-surautv.ltjafv.easypanel.host/hls/surautv.m3u8"
+        ],
+        backupUrl: "https://www.youtube.com/results?search_query=Surau+TV+live"
+      },
+      {
+        id: "al-jazeera",
+        name: "Al Jazeera English",
+        short: "AJE",
+        accent: "#d97706",
+        logo: "https://i.imgur.com/7bRVpnu.png",
+        streams: [
+          "https://live-hls-web-aje.getaj.net/AJE/index.m3u8"
+        ],
+        backupUrl: "https://www.youtube.com/results?search_query=Al+Jazeera+English+live"
       }
     ];
 
-    const COLS = 4;
-    const LAST_KEY = "tv_last_channel_id";
+    const COLS = 6;
+    const LAST_KEY = "tv_rumah_last_channel_id";
     const grid = document.getElementById("channelGrid");
-    const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+    const cards = [];
+    let focusIdx = 0;
 
-    // State navigasi
-    let activeFilter = "all";
-    let visibleChannels = [];
-    let slots = []; // [{ mainBtn, backupBtn }]
-    let focusZone = "grid"; // "filter" atau "grid"
-    let filterIdx = 0;
-    let focusCol = 0;
-    let focusRowType = "main"; // "main" atau "backup"
-
-    // Elemen player HLS
+    // Elemen Player
     const playerOverlay = document.getElementById("playerOverlay");
     const playerTopbar = document.getElementById("playerTopbar");
-    const playerChannelName = document.getElementById("playerChannelName");
+    const playerChNum = document.getElementById("playerChNum");
+    const playerChName = document.getElementById("playerChName");
+    const playerChSrc = document.getElementById("playerChSrc");
     const hlsVideo = document.getElementById("hlsVideo");
     const playerStatus = document.getElementById("playerStatus");
     const statusTitle = document.getElementById("statusTitle");
     const statusDesc = document.getElementById("statusDesc");
-    const statusButtons = document.getElementById("statusButtons");
-    const btnPlayerRetry = document.getElementById("btnPlayerRetry");
-    const btnPlayerBackup = document.getElementById("btnPlayerBackup");
-    const btnPlayerClose = document.getElementById("btnPlayerClose");
-    const btnErrorRetry = document.getElementById("btnErrorRetry");
-    const btnErrorBackup = document.getElementById("btnErrorBackup");
-    const btnErrorClose = document.getElementById("btnErrorClose");
+    const statusActions = document.getElementById("statusActions");
+    const btnRetry = document.getElementById("btnRetry");
+    const btnBackup = document.getElementById("btnBackup");
+    const btnBack = document.getElementById("btnBack");
+
+    // OSD nomor multi-digit
+    const osdNum = document.getElementById("osdNum");
+    const osdNumValue = document.getElementById("osdNumValue");
+    const osdNumName = document.getElementById("osdNumName");
+    let digitBuffer = "";
+    let digitTimer = null;
 
     let activeHls = null;
-    let activeChannel = null;
-    let activeStreamUrl = null;
-    let activeIsBackup = false;
-    let autoRetryUsed = false;
-    let hideBarTimer = null;
+    let activeChannelIdx = -1;
+    let activeStreamIdx = 0;
     let playerOpen = false;
-    let playerFocusIdx = 0;
+    let hideBarTimer = null;
+    let errorFocusIdx = 0;
 
-    function isHlsUrl(url) {
-      if (!url) return false;
-      return /\.m3u8(\?.*)?$/i.test(url.trim());
+    function getLastId() {
+      try { return localStorage.getItem(LAST_KEY) || ""; } catch (e) { return ""; }
     }
 
-    function getLastChannelId() {
-      try {
-        return localStorage.getItem(LAST_KEY) || "";
-      } catch (e) {
-        return "";
-      }
+    function saveLastId(id) {
+      try { localStorage.setItem(LAST_KEY, id); } catch (e) {}
     }
 
-    function saveLastChannelId(id) {
-      try {
-        localStorage.setItem(LAST_KEY, id);
-      } catch (e) {}
-    }
-
-    function getFilteredChannels() {
-      if (activeFilter === "all") return CHANNELS;
-      if (activeFilter === "iptv") {
-        return CHANNELS.filter((ch) => isHlsUrl(ch.url) || isHlsUrl(ch.backupUrl));
-      }
-      return CHANNELS.filter((ch) => ch.group === activeFilter);
-    }
-
-    function renderGrid(autoFocusLast = false) {
+    function renderGrid() {
       grid.innerHTML = "";
-      slots = [];
-      visibleChannels = getFilteredChannels();
-      const lastId = getLastChannelId();
-
-      if (visibleChannels.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        empty.innerHTML = `
-          <div>Belum ada link <strong>.m3u8 (IPTV)</strong> yang dimasukkan di <code>const CHANNELS</code>.</div>
-          <div>Edit file <strong>index.html</strong> di GitHub, isi salah satu <code>url</code> atau <code>backupUrl</code> dengan link <code>.m3u8</code>, maka channel otomatis muncul di sini.</div>
-        `;
-        grid.appendChild(empty);
-        return;
-      }
-
+      cards.length = 0;
+      const lastId = getLastId();
       let initialIdx = 0;
-      visibleChannels.forEach((ch, idx) => {
+
+      CHANNELS.forEach((ch, idx) => {
         if (ch.id === lastId) initialIdx = idx;
 
-        const slot = document.createElement("div");
-        slot.className = "channel-slot";
-        slot.setAttribute("role", "listitem");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "card" + (ch.id === lastId ? " is-last" : "");
+        btn.setAttribute("role", "listitem");
+        btn.style.setProperty("--accent", ch.accent);
 
-        const mainBtn = document.createElement("button");
-        mainBtn.type = "button";
-        mainBtn.className = "card-main" + (ch.id === lastId ? " is-last" : "");
-        mainBtn.style.setProperty("--accent", ch.accent);
-        const hlsPrimary = isHlsUrl(ch.url);
-        mainBtn.innerHTML = `
-          <span class="card-type ${hlsPrimary ? "is-iptv" : ""}">${hlsPrimary ? "IPTV" : "WEB"}</span>
-          <span class="card-index">${idx < 9 ? idx + 1 : ""}</span>
-          <div class="card-badge">${ch.short}</div>
-          <div class="card-title">${ch.name}</div>
-          <div class="card-sub">${ch.category}</div>
+        const logoHtml = ch.logo
+          ? `<img class="logo-img" src="${ch.logo}" alt="${ch.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+             <div class="logo-fallback" style="display:none;">${ch.short}</div>`
+          : `<div class="logo-fallback">${ch.short}</div>`;
+
+        btn.innerHTML = `
+          <span class="card-num">${idx + 1}</span>
+          <div class="logo-wrap">${logoHtml}</div>
+          <div class="card-name">${ch.name}</div>
         `;
 
-        mainBtn.addEventListener("click", () => launchChannel(ch, ch.url, false));
-        mainBtn.addEventListener("focus", () => setGridFocus(idx, "main", false));
-        mainBtn.addEventListener("mouseenter", () => setGridFocus(idx, "main", false));
+        btn.addEventListener("click", () => openChannel(idx));
+        btn.addEventListener("focus", () => setCardFocus(idx, false));
+        btn.addEventListener("mouseenter", () => setCardFocus(idx, false));
 
-        const backupBtn = document.createElement("button");
-        backupBtn.type = "button";
-        backupBtn.className = "btn-backup";
-        backupBtn.textContent = isHlsUrl(ch.backupUrl) ? "Cadangan (IPTV)" : "Cadangan";
-        backupBtn.addEventListener("click", () => launchChannel(ch, ch.backupUrl, true));
-        backupBtn.addEventListener("focus", () => setGridFocus(idx, "backup", false));
-        backupBtn.addEventListener("mouseenter", () => setGridFocus(idx, "backup", false));
-
-        slot.appendChild(mainBtn);
-        slot.appendChild(backupBtn);
-        grid.appendChild(slot);
-        slots.push({ mainBtn, backupBtn });
+        grid.appendChild(btn);
+        cards.push(btn);
       });
 
-      if (autoFocusLast) {
-        setGridFocus(initialIdx, "main", true);
-      }
+      setCardFocus(initialIdx, true);
     }
 
-    function clearAllFocusClasses() {
-      filterButtons.forEach((b) => b.classList.remove("is-focused"));
-      slots.forEach((s) => {
-        s.mainBtn.classList.remove("is-focused");
-        s.backupBtn.classList.remove("is-focused");
-      });
-    }
-
-    function setFilterFocus(idx, moveDom = true) {
-      if (idx < 0 || idx >= filterButtons.length) return;
-      clearAllFocusClasses();
-      focusZone = "filter";
-      filterIdx = idx;
-      filterButtons[idx].classList.add("is-focused");
-      if (moveDom) filterButtons[idx].focus();
-    }
-
-    function setGridFocus(idx, type, moveDom = true) {
-      if (slots.length === 0) return;
-      const safeIdx = Math.max(0, Math.min(idx, slots.length - 1));
-      clearAllFocusClasses();
-      focusZone = "grid";
-      focusCol = safeIdx;
-      focusRowType = type;
-      const target = type === "backup" ? slots[safeIdx].backupBtn : slots[safeIdx].mainBtn;
-      target.classList.add("is-focused");
-      if (moveDom) target.focus();
-    }
-
-    function applyFilter(filterKey) {
-      activeFilter = filterKey;
-      filterButtons.forEach((btn) => {
-        btn.classList.toggle("is-active", btn.dataset.filter === filterKey);
-      });
-      renderGrid(false);
-    }
-
-    filterButtons.forEach((btn, idx) => {
-      btn.addEventListener("click", () => {
-        applyFilter(btn.dataset.filter);
-        setFilterFocus(idx, true);
-      });
-      btn.addEventListener("focus", () => setFilterFocus(idx, false));
-      btn.addEventListener("mouseenter", () => setFilterFocus(idx, false));
-    });
-
-    function launchChannel(channel, targetUrl, isBackup) {
-      if (!targetUrl) return;
-      saveLastChannelId(channel.id);
-      if (isHlsUrl(targetUrl)) {
-        openHlsPlayer(channel, targetUrl, isBackup);
-      } else {
-        window.location.href = targetUrl;
-      }
-    }
-
-    // ---- Kontrol Player HLS ----
-    function getVisiblePlayerButtons() {
-      const container = playerStatus.classList.contains("is-visible") && statusButtons.style.display !== "none"
-        ? [btnErrorRetry, btnErrorBackup, btnErrorClose]
-        : [btnPlayerRetry, btnPlayerBackup, btnPlayerClose];
-      return container.filter((b) => b.style.display !== "none");
-    }
-
-    function focusPlayerButton(index) {
-      const btns = getVisiblePlayerButtons();
-      if (btns.length === 0) return;
-      btns.forEach((b) => b.classList.remove("is-focused"));
-      playerFocusIdx = (index + btns.length) % btns.length;
-      btns[playerFocusIdx].classList.add("is-focused");
-      btns[playerFocusIdx].focus();
-    }
-
-    function showTopbarTemporarily() {
-      playerTopbar.classList.remove("is-hidden");
-      clearTimeout(hideBarTimer);
-      hideBarTimer = setTimeout(() => {
-        if (!playerStatus.classList.contains("is-visible")) {
-          playerTopbar.classList.add("is-hidden");
-        }
-      }, 4500);
-    }
-
-    function setPlayerStatus(title, desc, showActions) {
-      statusTitle.textContent = title;
-      statusDesc.textContent = desc;
-      statusButtons.style.display = showActions ? "flex" : "none";
-      playerStatus.classList.add("is-visible");
-      if (showActions) {
-        playerTopbar.classList.remove("is-hidden");
-        playerFocusIdx = 0;
-        focusPlayerButton(btnErrorBackup.style.display !== "none" ? 1 : 0);
-      }
-    }
-
-    function hidePlayerStatus() {
-      playerStatus.classList.remove("is-visible");
-      statusButtons.style.display = "none";
+    function setCardFocus(idx, moveDom = true) {
+      if (idx < 0 || idx >= cards.length) return;
+      cards[focusIdx]?.classList.remove("is-focused");
+      focusIdx = idx;
+      cards[focusIdx].classList.add("is-focused");
+      if (moveDom) cards[focusIdx].focus();
     }
 
     function destroyHls() {
@@ -843,224 +890,268 @@
       hlsVideo.load();
     }
 
-    function openHlsPlayer(channel, streamUrl, isBackup) {
-      activeChannel = channel;
-      activeStreamUrl = streamUrl;
-      activeIsBackup = isBackup;
-      autoRetryUsed = false;
-      playerOpen = true;
-
-      const hasBackup = channel.backupUrl && channel.backupUrl !== streamUrl;
-      btnPlayerBackup.style.display = hasBackup ? "inline-block" : "none";
-      btnErrorBackup.style.display = hasBackup ? "inline-block" : "none";
-
-      playerChannelName.textContent = isBackup ? `${channel.name} (Cadangan)` : channel.name;
-      playerOverlay.classList.add("is-open");
-      playerOverlay.setAttribute("aria-hidden", "false");
-      startHlsPlayback(channel, streamUrl);
+    function showTopbarTemporarily() {
+      playerTopbar.classList.remove("is-hidden");
+      clearTimeout(hideBarTimer);
+      hideBarTimer = setTimeout(() => {
+        if (!playerStatus.classList.contains("is-visible")) {
+          playerTopbar.classList.add("is-hidden");
+        }
+      }, 4000);
     }
 
-    function startHlsPlayback(channel, streamUrl) {
-      setPlayerStatus("Memuat siaran...", `Menghubungkan ke ${channel.name}...`, false);
+    function getErrorButtons() {
+      return [btnRetry, btnBackup, btnBack].filter((b) => b.style.display !== "none");
+    }
+
+    function focusErrorButton(idx) {
+      const btns = getErrorButtons();
+      if (!btns.length) return;
+      btns.forEach((b) => b.classList.remove("is-focused"));
+      errorFocusIdx = (idx + btns.length) % btns.length;
+      btns[errorFocusIdx].classList.add("is-focused");
+      btns[errorFocusIdx].focus();
+    }
+
+    function showErrorOverlay(title, desc) {
+      statusTitle.textContent = title;
+      statusDesc.textContent = desc;
+      const ch = CHANNELS[activeChannelIdx];
+      btnRetry.style.display = ch.streams && ch.streams.length > 0 ? "inline-block" : "none";
+      btnBackup.style.display = ch.backupUrl ? "inline-block" : "none";
+      statusActions.style.display = "flex";
+      playerStatus.classList.add("is-visible");
+      playerTopbar.classList.remove("is-hidden");
+      focusErrorButton(ch.backupUrl && (!ch.streams || ch.streams.length === 0) ? 0 : 1);
+    }
+
+    function showLoading(title, desc) {
+      statusTitle.textContent = title;
+      statusDesc.textContent = desc;
+      statusActions.style.display = "none";
+      playerStatus.classList.add("is-visible");
+      playerTopbar.classList.remove("is-hidden");
+    }
+
+    function hideStatus() {
+      playerStatus.classList.remove("is-visible");
+      statusActions.style.display = "none";
+    }
+
+    function openChannel(idx) {
+      if (idx < 0 || idx >= CHANNELS.length) return;
+      activeChannelIdx = idx;
+      activeStreamIdx = 0;
+      const ch = CHANNELS[idx];
+      saveLastId(ch.id);
+
+      playerOpen = true;
+      playerChNum.textContent = String(idx + 1);
+      playerChName.textContent = ch.name;
+      playerOverlay.classList.add("is-open");
+      playerOverlay.setAttribute("aria-hidden", "false");
       showTopbarTemporarily();
+
+      if (!ch.streams || ch.streams.length === 0) {
+        playerChSrc.textContent = "IPTV belum tersedia";
+        destroyHls();
+        showErrorOverlay(
+          `Sinyal IPTV ${ch.name} belum tersedia`,
+          "Channel ini sedang tidak memiliki tautan .m3u8 publik yang aktif. Pilih Buka Cadangan untuk menonton lewat situs resmi."
+        );
+        return;
+      }
+
+      tryStream(ch, 0);
+    }
+
+    function tryStream(ch, sIdx) {
+      const url = ch.streams[sIdx];
+      const totalStreams = ch.streams.length;
+      playerChSrc.textContent = `Server IPTV ${sIdx + 1}/${totalStreams}`;
+      showLoading(`Memuat ${ch.name}...`, `Menghubungkan ke server IPTV ${sIdx + 1} dari ${totalStreams}...`);
       destroyHls();
+
+      // Peringatan mixed content jika link http:// dibuka dari https:// GitHub Pages
+      if (location.protocol === "https:" && url.startsWith("http://")) {
+        if (sIdx + 1 < totalStreams) {
+          tryStream(ch, sIdx + 1);
+          return;
+        }
+        showErrorOverlay(
+          `Sinyal IPTV ${ch.name} diblokir browser`,
+          "Server IPTV ini masih memakai HTTP sementara GitHub Pages memakai HTTPS (diblokir keamanan browser). Pilih Buka Cadangan atau putar lewat aplikasi OwnTV / Televizo."
+        );
+        return;
+      }
 
       if (window.Hls && Hls.isSupported()) {
         activeHls = new Hls({
           enableWorker: true,
           lowLatencyMode: true,
-          backBufferLength: 30
+          manifestLoadingTimeOut: 9000,
+          manifestLoadingMaxRetry: 1
         });
-        activeHls.loadSource(streamUrl);
+        activeHls.loadSource(url);
         activeHls.attachMedia(hlsVideo);
 
         activeHls.on(Hls.Events.MANIFEST_PARSED, () => {
-          hidePlayerStatus();
+          hideStatus();
           hlsVideo.play().catch(() => {});
           showTopbarTemporarily();
         });
 
         activeHls.on(Hls.Events.ERROR, (event, data) => {
           if (!data.fatal) return;
-          if (!autoRetryUsed) {
-            autoRetryUsed = true;
-            setPlayerStatus("Mencoba ulang...", `Sinyal tersendat, menyambung kembali ke ${channel.name}...`, false);
-            setTimeout(() => {
-              if (playerOpen) startHlsPlayback(channel, streamUrl);
-            }, 1200);
-            return;
-          }
-          if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
-            setPlayerStatus(
-              "Siaran tidak bisa dimuat",
-              "Link .m3u8 mungkin sedang offline, butuh header khusus (Referer), atau terblokir CORS di browser.",
-              true
-            );
+          if (sIdx + 1 < totalStreams) {
+            activeStreamIdx = sIdx + 1;
+            tryStream(ch, sIdx + 1);
           } else {
-            setPlayerStatus(
-              "Gagal memutar video",
-              "Format stream tidak didukung pemutar browser. Coba buka Link Cadangan.",
-              true
+            showErrorOverlay(
+              `Tidak ada sinyal IPTV untuk ${ch.name}`,
+              "Server sedang offline, menolak akses browser (CORS/Referer), atau dibatasi hak siar. Pilih Buka Cadangan untuk menonton."
             );
           }
         });
       } else if (hlsVideo.canPlayType("application/vnd.apple.mpegurl")) {
-        hlsVideo.src = streamUrl;
+        hlsVideo.src = url;
         hlsVideo.addEventListener("loadedmetadata", () => {
-          hidePlayerStatus();
+          hideStatus();
           hlsVideo.play().catch(() => {});
           showTopbarTemporarily();
         }, { once: true });
         hlsVideo.addEventListener("error", () => {
-          setPlayerStatus(
-            "Siaran tidak bisa dimuat",
-            "Stream gagal dibuka di perangkat ini. Silakan coba Link Cadangan.",
-            true
-          );
+          if (sIdx + 1 < totalStreams) {
+            activeStreamIdx = sIdx + 1;
+            tryStream(ch, sIdx + 1);
+          } else {
+            showErrorOverlay(
+              `Tidak ada sinyal IPTV untuk ${ch.name}`,
+              "Stream gagal dibuka. Pilih Buka Cadangan untuk menonton lewat situs resmi."
+            );
+          }
         }, { once: true });
       } else {
-        setPlayerStatus(
-          "Browser belum mendukung HLS",
-          "Gunakan Link Cadangan atau buka stream ini lewat aplikasi OwnTV / VLC.",
-          true
+        showErrorOverlay(
+          "Browser belum mendukung pemutar IPTV",
+          "Pilih Buka Cadangan atau gunakan browser TV Bro versi terbaru."
         );
       }
     }
 
-    function retryCurrentStream() {
-      if (!activeChannel || !activeStreamUrl) return;
-      autoRetryUsed = true;
-      startHlsPlayback(activeChannel, activeStreamUrl);
-    }
-
-    function zapHlsChannel(direction) {
-      const hlsList = CHANNELS.filter((ch) => isHlsUrl(ch.url));
-      if (hlsList.length <= 1 || !activeChannel) return;
-      const idx = hlsList.findIndex((ch) => ch.id === activeChannel.id);
-      const nextIdx = (idx + direction + hlsList.length) % hlsList.length;
-      const nextCh = hlsList[nextIdx];
-      saveLastChannelId(nextCh.id);
-      openHlsPlayer(nextCh, nextCh.url, false);
-    }
-
-    function closeHlsPlayer() {
+    function closePlayer() {
       if (!playerOpen) return;
       playerOpen = false;
       clearTimeout(hideBarTimer);
       destroyHls();
-      hidePlayerStatus();
+      hideStatus();
       playerOverlay.classList.remove("is-open");
       playerOverlay.setAttribute("aria-hidden", "true");
-      renderGrid(true);
+      renderGrid();
+      setCardFocus(activeChannelIdx >= 0 ? activeChannelIdx : focusIdx, true);
     }
 
-    function openActiveBackup() {
-      if (!activeChannel || !activeChannel.backupUrl) return;
-      const target = activeChannel.backupUrl;
-      const ch = activeChannel;
-      closeHlsPlayer();
-      launchChannel(ch, target, true);
+    function commitChannelNumber() {
+      clearTimeout(digitTimer);
+      if (!digitBuffer) return;
+      const num = parseInt(digitBuffer, 10);
+      digitBuffer = "";
+      osdNum.classList.remove("is-visible");
+      if (num >= 1 && num <= CHANNELS.length) {
+        openChannel(num - 1);
+      }
     }
 
-    btnPlayerRetry.addEventListener("click", retryCurrentStream);
-    btnErrorRetry.addEventListener("click", retryCurrentStream);
-    btnPlayerClose.addEventListener("click", closeHlsPlayer);
-    btnErrorClose.addEventListener("click", closeHlsPlayer);
-    btnPlayerBackup.addEventListener("click", openActiveBackup);
-    btnErrorBackup.addEventListener("click", openActiveBackup);
+    function handleDigitPress(digit) {
+      digitBuffer = (digitBuffer + digit).slice(-2);
+      const num = parseInt(digitBuffer, 10);
+      osdNumValue.textContent = digitBuffer;
+      osdNumName.textContent =
+        num >= 1 && num <= CHANNELS.length ? CHANNELS[num - 1].name : "Tidak ada channel";
+      osdNum.classList.add("is-visible");
+
+      clearTimeout(digitTimer);
+      // Jika tidak mungkin ada channel 2 digit dari angka pertama (misal tekan 2..9),
+      // pindah lebih cepat (700ms). Jika tekan 1, beri waktu 1200ms untuk digit kedua (10..17).
+      // Untuk 27 channel, digit pertama 1 atau 2 bisa berlanjut jadi 10-27
+      const canHaveSecondDigit = digitBuffer.length === 1 && (digitBuffer === "1" || digitBuffer === "2");
+      const waitMs = digitBuffer.length === 2 ? 450 : (canHaveSecondDigit ? 1200 : 750);
+      digitTimer = setTimeout(commitChannelNumber, waitMs);
+    }
+
+    btnRetry.addEventListener("click", () => {
+      if (activeChannelIdx >= 0) openChannel(activeChannelIdx);
+    });
+    btnBackup.addEventListener("click", () => {
+      const ch = CHANNELS[activeChannelIdx];
+      if (ch && ch.backupUrl) window.location.href = ch.backupUrl;
+    });
+    btnBack.addEventListener("click", closePlayer);
     playerOverlay.addEventListener("mousemove", showTopbarTemporarily);
 
-    // ---- Navigasi D-pad Remote TV ----
+    // Navigasi remote TV global (termasuk input angka 1-17 di mana pun!)
     document.addEventListener("keydown", (e) => {
+      // Tombol angka 0-9 berfungsi di layar utama maupun saat sedang menonton
+      if (/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+        handleDigitPress(e.key);
+        return;
+      }
+
+      if (e.key === "Enter" && digitBuffer) {
+        e.preventDefault();
+        commitChannelNumber();
+        return;
+      }
+
       if (playerOpen) {
         if (e.key === "Escape" || e.key === "Backspace" || e.key === "BrowserBack") {
           e.preventDefault();
-          closeHlsPlayer();
-        } else if (e.key === "ArrowRight") {
+          closePlayer();
+        } else if (e.key === "ChannelUp" || e.key === "PageUp") {
           e.preventDefault();
-          showTopbarTemporarily();
-          focusPlayerButton(playerFocusIdx + 1);
-        } else if (e.key === "ArrowLeft") {
+          openChannel((activeChannelIdx + 1) % CHANNELS.length);
+        } else if (e.key === "ChannelDown" || e.key === "PageDown") {
           e.preventDefault();
-          showTopbarTemporarily();
-          focusPlayerButton(playerFocusIdx - 1);
-        } else if (e.key === "PageUp" || e.key === "ChannelUp") {
-          e.preventDefault();
-          zapHlsChannel(1);
-        } else if (e.key === "PageDown" || e.key === "ChannelDown") {
-          e.preventDefault();
-          zapHlsChannel(-1);
+          openChannel((activeChannelIdx - 1 + CHANNELS.length) % CHANNELS.length);
+        } else if (playerStatus.classList.contains("is-visible") && statusActions.style.display !== "none") {
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            focusErrorButton(errorFocusIdx + 1);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            focusErrorButton(errorFocusIdx - 1);
+          }
         } else {
           showTopbarTemporarily();
         }
         return;
       }
 
-      if (focusZone === "filter") {
-        if (e.key === "ArrowRight") {
-          e.preventDefault();
-          setFilterFocus((filterIdx + 1) % filterButtons.length, true);
-        } else if (e.key === "ArrowLeft") {
-          e.preventDefault();
-          setFilterFocus((filterIdx - 1 + filterButtons.length) % filterButtons.length, true);
-        } else if (e.key === "ArrowDown" && slots.length > 0) {
-          e.preventDefault();
-          setGridFocus(Math.min(focusCol, slots.length - 1), "main", true);
-        }
-        return;
-      }
-
-      // Zone: grid
-      const total = slots.length;
-      if (total === 0) {
-        if (e.key === "ArrowUp") {
-          e.preventDefault();
-          setFilterFocus(filterIdx, true);
-        }
-        return;
-      }
-
-      const row = Math.floor(focusCol / COLS);
-      const col = focusCol % COLS;
-      const totalRows = Math.ceil(total / COLS);
-
+      // Navigasi grid beranda
+      const total = cards.length;
       if (e.key === "ArrowRight") {
         e.preventDefault();
-        setGridFocus((focusCol + 1) % total, focusRowType, true);
+        setCardFocus((focusIdx + 1) % total);
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
-        setGridFocus((focusCol - 1 + total) % total, focusRowType, true);
+        setCardFocus((focusIdx - 1 + total) % total);
       } else if (e.key === "ArrowDown") {
         e.preventDefault();
-        if (focusRowType === "main") {
-          setGridFocus(focusCol, "backup", true);
-        } else if (row + 1 < totalRows) {
-          const nextIdx = Math.min((row + 1) * COLS + col, total - 1);
-          setGridFocus(nextIdx, "main", true);
-        } else {
-          setFilterFocus(filterIdx, true);
-        }
+        const next = focusIdx + COLS;
+        setCardFocus(next < total ? next : focusIdx % COLS);
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
-        if (focusRowType === "backup") {
-          setGridFocus(focusCol, "main", true);
-        } else if (row > 0) {
-          const prevIdx = Math.min((row - 1) * COLS + col, total - 1);
-          setGridFocus(prevIdx, "backup", true);
+        const prev = focusIdx - COLS;
+        if (prev >= 0) {
+          setCardFocus(prev);
         } else {
-          setFilterFocus(filterIdx, true);
-        }
-      } else if (e.key >= "1" && e.key <= "9") {
-        const numIdx = parseInt(e.key, 10) - 1;
-        if (numIdx < total) {
-          e.preventDefault();
-          setGridFocus(numIdx, "main", true);
-          launchChannel(visibleChannels[numIdx], visibleChannels[numIdx].url, false);
+          const lastRowStart = Math.floor((total - 1) / COLS) * COLS;
+          setCardFocus(Math.min(lastRowStart + (focusIdx % COLS), total - 1));
         }
       }
     });
 
-    // Jam & tanggal real-time (WIB)
     function updateClock() {
       const now = new Date();
       try {
@@ -1087,7 +1178,7 @@
 
     updateClock();
     setInterval(updateClock, 15000);
-    window.addEventListener("load", () => renderGrid(true));
+    window.addEventListener("load", renderGrid);
   </script>
 </body>
 </html>

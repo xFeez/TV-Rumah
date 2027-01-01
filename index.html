@@ -799,6 +799,9 @@
       }
     ];
 
+    // Cloudflare Worker Proxy pribadi (khusus xfeez.github.io)
+    const WORKER_URL = "https://autumn-wind-c13d.ahmadhafizhurrizqi.workers.dev";
+
     const COLS = 6;
     const LAST_KEY = "tv_rumah_last_channel_id";
     const grid = document.getElementById("channelGrid");
@@ -974,6 +977,27 @@
       statusActions.style.display = "none";
     }
 
+    function buildStreamCandidates(ch) {
+      const list = [];
+      const streams = ch.streams || [];
+      streams.forEach((rawUrl) => {
+        const isHttpOnly = rawUrl.startsWith("http://");
+        const onHttps = location.protocol === "https:";
+        // Jika HTTPS, coba Direct dulu (hemat kuota Cloudflare Worker)
+        if (!(onHttps && isHttpOnly)) {
+          list.push({ url: rawUrl, label: "IPTV Langsung" });
+        }
+        // Fallback otomatis lewat Cloudflare Worker (menangani CORS/Referer/HTTP)
+        if (WORKER_URL && !rawUrl.startsWith(WORKER_URL)) {
+          list.push({
+            url: WORKER_URL + "/?url=" + encodeURIComponent(rawUrl),
+            label: "IPTV via Proxy"
+          });
+        }
+      });
+      return list;
+    }
+
     function openChannel(idx) {
       if (idx < 0 || idx >= CHANNELS.length) return;
       activeChannelIdx = idx;
@@ -988,7 +1012,8 @@
       playerOverlay.setAttribute("aria-hidden", "false");
       showTopbarTemporarily();
 
-      if (!ch.streams || ch.streams.length === 0) {
+      const candidates = buildStreamCandidates(ch);
+      if (candidates.length === 0) {
         playerChSrc.textContent = "IPTV belum tersedia";
         destroyHls();
         showErrorOverlay(
@@ -998,28 +1023,24 @@
         return;
       }
 
-      tryStream(ch, 0);
+      tryStream(ch, candidates, 0);
     }
 
-    function tryStream(ch, sIdx) {
-      const url = ch.streams[sIdx];
-      const totalStreams = ch.streams.length;
-      playerChSrc.textContent = `Server IPTV ${sIdx + 1}/${totalStreams}`;
-      showLoading(`Memuat ${ch.name}...`, `Menghubungkan ke server IPTV ${sIdx + 1} dari ${totalStreams}...`);
+    function tryStream(ch, candidates, cIdx) {
+      const item = candidates[cIdx];
+      const total = candidates.length;
+      playerChSrc.textContent = `${item.label} (${cIdx + 1}/${total})`;
+      showLoading(`Memuat ${ch.name}...`, `Mencoba ${item.label} (${cIdx + 1} dari ${total})...`);
       destroyHls();
 
-      // Peringatan mixed content jika link http:// dibuka dari https:// GitHub Pages
-      if (location.protocol === "https:" && url.startsWith("http://")) {
-        if (sIdx + 1 < totalStreams) {
-          tryStream(ch, sIdx + 1);
-          return;
+      const nextOrFail = (msg) => {
+        if (cIdx + 1 < total) {
+          activeStreamIdx = cIdx + 1;
+          tryStream(ch, candidates, cIdx + 1);
+        } else {
+          showErrorOverlay(`Tidak ada sinyal IPTV untuk ${ch.name}`, msg);
         }
-        showErrorOverlay(
-          `Sinyal IPTV ${ch.name} diblokir browser`,
-          "Server IPTV ini masih memakai HTTP sementara GitHub Pages memakai HTTPS (diblokir keamanan browser). Pilih Buka Cadangan atau putar lewat aplikasi OwnTV / Televizo."
-        );
-        return;
-      }
+      };
 
       if (window.Hls && Hls.isSupported()) {
         activeHls = new Hls({
@@ -1028,7 +1049,7 @@
           manifestLoadingTimeOut: 9000,
           manifestLoadingMaxRetry: 1
         });
-        activeHls.loadSource(url);
+        activeHls.loadSource(item.url);
         activeHls.attachMedia(hlsVideo);
 
         activeHls.on(Hls.Events.MANIFEST_PARSED, () => {
@@ -1039,33 +1060,19 @@
 
         activeHls.on(Hls.Events.ERROR, (event, data) => {
           if (!data.fatal) return;
-          if (sIdx + 1 < totalStreams) {
-            activeStreamIdx = sIdx + 1;
-            tryStream(ch, sIdx + 1);
-          } else {
-            showErrorOverlay(
-              `Tidak ada sinyal IPTV untuk ${ch.name}`,
-              "Server sedang offline, menolak akses browser (CORS/Referer), atau dibatasi hak siar. Pilih Buka Cadangan untuk menonton."
-            );
-          }
+          nextOrFail(
+            "Server sedang offline, menolak IP proxy/port non-standar, atau dibatasi hak siar. Pilih Buka Cadangan untuk menonton."
+          );
         });
       } else if (hlsVideo.canPlayType("application/vnd.apple.mpegurl")) {
-        hlsVideo.src = url;
+        hlsVideo.src = item.url;
         hlsVideo.addEventListener("loadedmetadata", () => {
           hideStatus();
           hlsVideo.play().catch(() => {});
           showTopbarTemporarily();
         }, { once: true });
         hlsVideo.addEventListener("error", () => {
-          if (sIdx + 1 < totalStreams) {
-            activeStreamIdx = sIdx + 1;
-            tryStream(ch, sIdx + 1);
-          } else {
-            showErrorOverlay(
-              `Tidak ada sinyal IPTV untuk ${ch.name}`,
-              "Stream gagal dibuka. Pilih Buka Cadangan untuk menonton lewat situs resmi."
-            );
-          }
+          nextOrFail("Stream gagal dibuka. Pilih Buka Cadangan untuk menonton lewat situs resmi.");
         }, { once: true });
       } else {
         showErrorOverlay(
